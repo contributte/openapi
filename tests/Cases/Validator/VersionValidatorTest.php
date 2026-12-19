@@ -14,7 +14,7 @@ require_once __DIR__ . '/../../bootstrap.php';
 class VersionValidatorTest extends TestCase
 {
 
-	private const INFO = ['title' => 'Test API', 'version' => '1.0.0'];
+	private const array INFO = ['title' => 'Test API', 'version' => '1.0.0'];
 
 	private VersionValidator $validator;
 

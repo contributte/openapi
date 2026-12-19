@@ -11,7 +11,7 @@ use Tester\TestCase;
 class PathItemTest extends TestCase
 {
 
-	private const RESPONSES = ['responses' => ['200' => ['description' => 'Success']]];
+	private const array RESPONSES = ['responses' => ['200' => ['description' => 'Success']]];
 
 	public function testOperations(): void
 	{

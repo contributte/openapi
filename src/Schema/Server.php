@@ -5,7 +5,7 @@ namespace Contributte\OpenApi\Schema;
 class Server
 {
 
-	private string $url;
+	private readonly string $url;
 
 	private ?string $description = null;
 

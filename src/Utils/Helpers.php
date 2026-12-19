@@ -8,8 +8,7 @@ class Helpers
 	public static function merge(mixed $left, mixed $right): mixed
 	{
 		if (is_array($left) && is_array($right)) {
-			reset($left);
-			$firstKey = key($left);
+			$firstKey = array_key_first($left);
 
 			foreach ($left as $key => $val) {
 				if ($firstKey === 0 && is_int($key)) {

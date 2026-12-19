@@ -2,16 +2,19 @@
 
 namespace Contributte\OpenApi\Validator;
 
-class Problem
+use Override;
+use Stringable;
+
+class Problem implements Stringable
 {
 
-	public const LEVEL_WARNING = 'warning';
-	public const LEVEL_ERROR = 'error';
+	public const string LEVEL_WARNING = 'warning';
+	public const string LEVEL_ERROR = 'error';
 
 	public function __construct(
-		private string $level,
-		private string $path,
-		private string $message,
+		private readonly string $level,
+		private readonly string $path,
+		private readonly string $message,
 	)
 	{
 	}
@@ -35,6 +38,7 @@ class Problem
 		return $this->message;
 	}
 
+	#[Override]
 	public function __toString(): string
 	{
 		return sprintf('[%s] %s: %s', $this->level, $this->path, $this->message);

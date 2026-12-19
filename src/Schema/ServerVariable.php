@@ -8,7 +8,7 @@ class ServerVariable
 	/** @var string[] */
 	private array $enum = [];
 
-	private string $default;
+	private readonly string $default;
 
 	private ?string $description = null;
 

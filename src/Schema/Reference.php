@@ -5,7 +5,7 @@ namespace Contributte\OpenApi\Schema;
 class Reference
 {
 
-	private string $ref;
+	private readonly string $ref;
 
 	private ?string $summary = null;
 

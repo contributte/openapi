@@ -5,7 +5,7 @@ namespace Contributte\OpenApi\Schema;
 class Info
 {
 
-	private string $title;
+	private readonly string $title;
 
 	private ?string $summary = null;
 
@@ -17,7 +17,7 @@ class Info
 
 	private ?License $license = null;
 
-	private string $version;
+	private readonly string $version;
 
 	private ?VendorExtensions $vendorExtensions = null;
 

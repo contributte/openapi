@@ -5,7 +5,7 @@ namespace Contributte\OpenApi\Schema;
 class Tag
 {
 
-	private string $name;
+	private readonly string $name;
 
 	private ?string $description = null;
 

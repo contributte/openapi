@@ -7,13 +7,13 @@ use InvalidArgumentException;
 class Parameter
 {
 
-	public const IN_COOKIE = 'cookie';
-	public const IN_HEADER = 'header';
-	public const IN_PATH = 'path';
-	public const IN_QUERY = 'query';
-	public const IN_QUERYSTRING = 'querystring';
+	public const string IN_COOKIE = 'cookie';
+	public const string IN_HEADER = 'header';
+	public const string IN_PATH = 'path';
+	public const string IN_QUERY = 'query';
+	public const string IN_QUERYSTRING = 'querystring';
 
-	public const INS = [
+	public const array INS = [
 		self::IN_COOKIE,
 		self::IN_HEADER,
 		self::IN_PATH,
@@ -21,9 +21,9 @@ class Parameter
 		self::IN_QUERYSTRING,
 	];
 
-	private string $name;
+	private readonly string $name;
 
-	private string $in;
+	private readonly string $in;
 
 	private ?string $description = null;
 

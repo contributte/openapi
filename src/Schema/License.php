@@ -5,7 +5,7 @@ namespace Contributte\OpenApi\Schema;
 class License
 {
 
-	private string $name;
+	private readonly string $name;
 
 	private ?string $identifier = null;
 

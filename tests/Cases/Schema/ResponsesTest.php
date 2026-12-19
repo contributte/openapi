@@ -13,14 +13,14 @@ require_once __DIR__ . '/../../bootstrap.php';
 class ResponsesTest extends TestCase
 {
 
-	private const ARRAY = [
+	private const array ARRAY = [
 		'200' => ['description' => self::S200_DESCRIPTION],
 		'401' => ['$ref' => self::S401_REFERENCE],
 	];
 
-	private const S200_DESCRIPTION = 'Success';
+	private const string S200_DESCRIPTION = 'Success';
 
-	private const S401_REFERENCE = '#/components/responses/UnauthorizedError';
+	private const string S401_REFERENCE = '#/components/responses/UnauthorizedError';
 
 	private Responses $responses;
 
