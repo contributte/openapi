@@ -13,6 +13,10 @@ use Nette\Utils\Json;
 			<?php echo file_get_contents(__DIR__ . '/assets/swagger-ui.css'); ?>
 		</style>
 		<style>
+			#tracy-debug #swagger-ui-tracy {
+				min-width: 660px;
+			}
+
 			#tracy-debug .swagger-ui .information-container {
 				display: none;
 			}
