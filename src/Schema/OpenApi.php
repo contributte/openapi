@@ -5,9 +5,9 @@ namespace Contributte\OpenApi\Schema;
 class OpenApi
 {
 
-	private string $openapi;
+	private readonly string $openapi;
 
-	private Info $info;
+	private readonly Info $info;
 
 	private ?string $jsonSchemaDialect = null;
 

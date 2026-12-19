@@ -197,9 +197,7 @@ class Operation
 
 	public function addSecurityRequirement(SecurityRequirement $securityRequirement): void
 	{
-		if ($this->security === null) {
-			$this->security = [];
-		}
+		$this->security ??= [];
 
 		$this->security[] = $securityRequirement;
 	}

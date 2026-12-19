@@ -5,7 +5,7 @@ namespace Contributte\OpenApi\Schema;
 class Response
 {
 
-	private string $description;
+	private readonly string $description;
 
 	/** @var Header[]|Reference[] */
 	private array $headers = [];

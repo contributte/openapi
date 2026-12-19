@@ -22,10 +22,10 @@ use Tester\TestCase;
 final class VersionSupportTest extends TestCase
 {
 
-	private const DOCUMENT_DIRECTORY = __DIR__ . '/Schema/examples/';
+	private const string DOCUMENT_DIRECTORY = __DIR__ . '/Schema/examples/';
 
 	// Complete document of each supported version, as "version => file name".
-	private const COMPLETE_DOCUMENTS = [
+	private const array COMPLETE_DOCUMENTS = [
 		Version::V3_0 => 'complete-3-0.yaml',
 		Version::V3_1 => 'complete-3-1.yaml',
 	];

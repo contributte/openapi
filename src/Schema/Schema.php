@@ -5,15 +5,13 @@ namespace Contributte\OpenApi\Schema;
 class Schema
 {
 
-	/** @var mixed[] */
-	private array $data = [];
-
 	/**
 	 * @param mixed[] $data
 	 */
-	public function __construct(array $data)
+	public function __construct(
+		private readonly array $data,
+	)
 	{
-		$this->data = $data;
 	}
 
 	/**

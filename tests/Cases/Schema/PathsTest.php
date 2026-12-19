@@ -13,14 +13,14 @@ require_once __DIR__ . '/../../bootstrap.php';
 class PathsTest extends TestCase
 {
 
-	private const ARRAY = [
+	private const array ARRAY = [
 		'/pets' => ['summary' => self::PETS_SUMMARY],
 		'/pets/{petId}' => ['$ref' => self::PET_REFERENCE],
 	];
 
-	private const PETS_SUMMARY = 'Pet collection';
+	private const string PETS_SUMMARY = 'Pet collection';
 
-	private const PET_REFERENCE = '#/components/pathItems/Pet';
+	private const string PET_REFERENCE = '#/components/pathItems/Pet';
 
 	private Paths $paths;
 

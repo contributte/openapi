@@ -7,15 +7,15 @@ use Contributte\OpenApi\Schema\Reference;
 class ComponentReference extends Reference
 {
 
-	public const TYPE_SCHEMA = 'schemas';
-	public const TYPE_RESPONSE = 'responses';
-	public const TYPE_PARAMETER = 'parameters';
-	public const TYPE_EXAMPLE = 'examples';
-	public const TYPE_REQUEST_BODY = 'requestBodies';
-	public const TYPE_HEADER = 'headers';
-	public const TYPE_SECURITY_SCHEMA = 'securitySchemes';
-	public const TYPE_LINK = 'links';
-	public const TYPE_CALLBACK = 'callbacks';
+	public const string TYPE_SCHEMA = 'schemas';
+	public const string TYPE_RESPONSE = 'responses';
+	public const string TYPE_PARAMETER = 'parameters';
+	public const string TYPE_EXAMPLE = 'examples';
+	public const string TYPE_REQUEST_BODY = 'requestBodies';
+	public const string TYPE_HEADER = 'headers';
+	public const string TYPE_SECURITY_SCHEMA = 'securitySchemes';
+	public const string TYPE_LINK = 'links';
+	public const string TYPE_CALLBACK = 'callbacks';
 
 	public function __construct(string $type, string $name)
 	{

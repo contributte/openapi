@@ -7,13 +7,13 @@ use InvalidArgumentException;
 class SecurityScheme
 {
 
-	public const TYPE_API_KEY = 'apiKey';
-	public const TYPE_HTTP = 'http';
-	public const TYPE_MUTUAL_TLS = 'mutualTLS';
-	public const TYPE_OAUTH2 = 'oauth2';
-	public const TYPE_OPEN_ID_CONNECT = 'openIdConnect';
+	public const string TYPE_API_KEY = 'apiKey';
+	public const string TYPE_HTTP = 'http';
+	public const string TYPE_MUTUAL_TLS = 'mutualTLS';
+	public const string TYPE_OAUTH2 = 'oauth2';
+	public const string TYPE_OPEN_ID_CONNECT = 'openIdConnect';
 
-	public const TYPES = [
+	public const array TYPES = [
 		self::TYPE_API_KEY,
 		self::TYPE_HTTP,
 		self::TYPE_MUTUAL_TLS,
@@ -21,22 +21,22 @@ class SecurityScheme
 		self::TYPE_OPEN_ID_CONNECT,
 	];
 
-	public const IN_COOKIE = 'cookie';
-	public const IN_HEADER = 'header';
-	public const IN_QUERY = 'query';
+	public const string IN_COOKIE = 'cookie';
+	public const string IN_HEADER = 'header';
+	public const string IN_QUERY = 'query';
 
-	public const INS = [
+	public const array INS = [
 		self::IN_COOKIE,
 		self::IN_HEADER,
 		self::IN_QUERY,
 	];
 
-	public const FLOW_IMPLICIT = 'implicit';
-	public const FLOW_PASSWORD = 'password';
-	public const FLOW_CLIENT_CREDENTIALS = 'clientCredentials';
-	public const FLOW_AUTHORIZATION_CODE = 'authorizationCode';
+	public const string FLOW_IMPLICIT = 'implicit';
+	public const string FLOW_PASSWORD = 'password';
+	public const string FLOW_CLIENT_CREDENTIALS = 'clientCredentials';
+	public const string FLOW_AUTHORIZATION_CODE = 'authorizationCode';
 
-	public const FLOWS = [
+	public const array FLOWS = [
 		self::FLOW_IMPLICIT,
 		self::FLOW_PASSWORD,
 		self::FLOW_CLIENT_CREDENTIALS,
@@ -79,7 +79,7 @@ class SecurityScheme
 		$securityScheme->setIn($data['in'] ?? null);
 		$securityScheme->setScheme($data['scheme'] ?? null);
 		$securityScheme->setBearerFormat($data['bearerFormat'] ?? null);
-		$securityScheme->setFlows(array_map(static fn (array $flow): OAuthFlow => OAuthFlow::fromArray($flow), $data['flows'] ?? []));
+		$securityScheme->setFlows(array_map(OAuthFlow::fromArray(...), $data['flows'] ?? []));
 		$securityScheme->setOpenIdConnectUrl($data['openIdConnectUrl'] ?? null);
 		$securityScheme->setVendorExtensions(VendorExtensions::fromArray($data));
 

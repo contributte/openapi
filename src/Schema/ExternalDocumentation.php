@@ -7,7 +7,7 @@ class ExternalDocumentation
 
 	private ?string $description = null;
 
-	private string $url;
+	private readonly string $url;
 
 	private ?VendorExtensions $vendorExtensions = null;
 

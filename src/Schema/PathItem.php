@@ -5,15 +5,15 @@ namespace Contributte\OpenApi\Schema;
 class PathItem
 {
 
-	public const OPERATION_GET = 'get';
-	public const OPERATION_PUT = 'put';
-	public const OPERATION_POST = 'post';
-	public const OPERATION_DELETE = 'delete';
-	public const OPERATION_OPTIONS = 'options';
-	public const OPERATION_HEAD = 'head';
-	public const OPERATION_PATCH = 'patch';
-	public const OPERATION_TRACE = 'trace';
-	public const OPERATION_QUERY = 'query';
+	public const string OPERATION_GET = 'get';
+	public const string OPERATION_PUT = 'put';
+	public const string OPERATION_POST = 'post';
+	public const string OPERATION_DELETE = 'delete';
+	public const string OPERATION_OPTIONS = 'options';
+	public const string OPERATION_HEAD = 'head';
+	public const string OPERATION_PATCH = 'patch';
+	public const string OPERATION_TRACE = 'trace';
+	public const string OPERATION_QUERY = 'query';
 
 	/** @var string[] */
 	private static array $allowedOperations = [
