@@ -114,3 +114,5 @@ tracy:
 	bar:
 		- @swaggerPanel
 ```
+
+The panel bundles [Swagger UI](https://github.com/swagger-api/swagger-ui) (version in `src/Tracy/templates/assets/VERSION`). To update it, run `bin/update-swagger-ui.sh <version>`, which downloads the `swagger-ui-dist` package from npm and verifies its integrity.
