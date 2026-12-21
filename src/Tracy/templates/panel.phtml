@@ -6,7 +6,7 @@ use Nette\Utils\Json;
 /** @var string|bool $filter */
 /** @var mixed[] $spec */
 ?>
-<h1><?php echo $spec['info']['title']; ?></h1>
+<h1><?php echo htmlspecialchars((string) ($spec['info']['title'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE); ?></h1>
 <div class="tracy-inner">
 	<div class="tracy-inner-container">
 		<style>
@@ -81,12 +81,12 @@ use Nette\Utils\Json;
 		</script>
 		<script>
 			window.ui = SwaggerUIBundle({
-				url: <?= Json::encode($url) ?>,
+				url: <?= Json::encode($url, htmlSafe: true) ?>,
 				dom_id: "#swagger-ui-tracy",
 				deepLinking: true,
-				docExpansion: <?= Json::encode($expansion) ?>,
-				filter: <?= Json::encode($filter) ?>,
-				<?= !$url ? 'spec: ' . Json::encode($spec) . ',' : '' ?>
+				docExpansion: <?= Json::encode($expansion, htmlSafe: true) ?>,
+				filter: <?= Json::encode($filter, htmlSafe: true) ?>,
+				<?= !$url ? 'spec: ' . Json::encode($spec, htmlSafe: true) . ',' : '' ?>
 				presets: [
 					SwaggerUIBundle.presets.apis,
 					SwaggerUIStandalonePreset
