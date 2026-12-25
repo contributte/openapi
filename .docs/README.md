@@ -6,7 +6,7 @@ Pure PHP OpenAPI implementation for Nette Framework, supporting 3.0 and 3.1.
 
 - [Setup](#setup)
 - [Supported versions](#supported-versions)
-- [OpenAPI](#tracy)
+- [OpenAPI](#openapi)
 - [Version validation](#version-validation)
 - [Tracy](#tracy)
 
@@ -20,9 +20,24 @@ composer require contributte/openapi
 
 ## OpenAPI
 
+Document is represented by `Contributte\OpenApi\Schema\OpenApi` and could be created from array and exported back.
+
+```php
+use Contributte\OpenApi\Schema\OpenApi;
+
+$openApi = OpenApi::fromArray([
+    'openapi' => '3.1.0',
+    'info' => ['title' => 'My API', 'version' => '1.0.0'],
+    'paths' => [],
+]);
+
+$data = $openApi->toArray();
+```
+
 - [Callback.php](../src/Schema/Callback.php)
 - [Components.php](../src/Schema/Components.php)
 - [Contact.php](../src/Schema/Contact.php)
+- [Encoding.php](../src/Schema/Encoding.php)
 - [Example.php](../src/Schema/Example.php)
 - [ExternalDocumentation.php](../src/Schema/ExternalDocumentation.php)
 - [Header.php](../src/Schema/Header.php)
@@ -46,6 +61,8 @@ composer require contributte/openapi
 - [Server.php](../src/Schema/Server.php)
 - [ServerVariable.php](../src/Schema/ServerVariable.php)
 - [Tag.php](../src/Schema/Tag.php)
+- [VendorExtensions.php](../src/Schema/VendorExtensions.php)
+- [Extended/ComponentReference.php](../src/Schema/Extended/ComponentReference.php)
 
 ## Supported versions
 
@@ -104,9 +121,11 @@ services:
         class: Contributte\OpenApi\Tracy\SwaggerPanel()
         setup:
             - setSpec([...openapi])
-            - setLazySpec([@openapi, getSpec])
+            # or lazily
+            - setSpecCallback([@openapi, getSpec])
+            # or load spec from url
             - setUrl('https://petstore.swagger.io/v2/swagger.json')
-            - setExpansion()
+            - setExpansion(list) # full|list|none
             - setFilter("role=User")
             - setTitle(MyAPI)
 
