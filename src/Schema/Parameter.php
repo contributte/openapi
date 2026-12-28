@@ -43,6 +43,8 @@ class Parameter
 
 	private mixed $example = null;
 
+	private bool $hasExample = false;
+
 	/** @var mixed[] */
 	private array $examples = [];
 
@@ -96,6 +98,7 @@ class Parameter
 		}
 
 		$parameter->setExample($data['example'] ?? null);
+		$parameter->hasExample = array_key_exists('example', $data);
 		$parameter->setExamples($data['examples'] ?? []);
 		$parameter->setVendorExtensions(VendorExtensions::fromArray($data));
 
@@ -130,6 +133,7 @@ class Parameter
 	public function setExample(mixed $example): void
 	{
 		$this->example = $example;
+		$this->hasExample = $example !== null;
 	}
 
 	/**
@@ -186,7 +190,7 @@ class Parameter
 			$data['schema'] = $this->schema->toArray();
 		}
 
-		if ($this->example !== null) {
+		if ($this->hasExample) {
 			$data['example'] = $this->example;
 		}
 

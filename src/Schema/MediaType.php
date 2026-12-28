@@ -9,6 +9,8 @@ class MediaType
 
 	private mixed $example = null;
 
+	private bool $hasExample = false;
+
 	/** @var string[]|Example[]|Reference[] */
 	private array $examples = [];
 
@@ -33,6 +35,7 @@ class MediaType
 		}
 
 		$mediaType->setExample($data['example'] ?? null);
+		$mediaType->hasExample = array_key_exists('example', $data);
 
 		if (isset($data['examples'])) {
 			foreach ($data['examples'] as $name => $example) {
@@ -75,6 +78,7 @@ class MediaType
 	public function setExample(mixed $example): void
 	{
 		$this->example = $example;
+		$this->hasExample = $example !== null;
 	}
 
 	public function addExample(string $name, Example|Reference|string $example): void
@@ -108,7 +112,7 @@ class MediaType
 			$data['schema'] = $this->schema->toArray();
 		}
 
-		if ($this->example !== null) {
+		if ($this->hasExample) {
 			$data['example'] = $this->example;
 		}
 
