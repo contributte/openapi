@@ -11,6 +11,8 @@ class Example
 
 	private mixed $value = null;
 
+	private bool $hasValue = false;
+
 	private ?string $externalValue = null;
 
 	private ?VendorExtensions $vendorExtensions = null;
@@ -24,6 +26,7 @@ class Example
 		$example->summary = $data['summary'] ?? null;
 		$example->description = $data['description'] ?? null;
 		$example->value = $data['value'] ?? null;
+		$example->hasValue = array_key_exists('value', $data);
 		$example->externalValue = $data['externalValue'] ?? null;
 		$example->vendorExtensions = VendorExtensions::fromArray($data);
 
@@ -45,7 +48,7 @@ class Example
 			$data['description'] = $this->description;
 		}
 
-		if ($this->value !== null) {
+		if ($this->hasValue) {
 			$data['value'] = $this->value;
 		}
 
@@ -88,6 +91,7 @@ class Example
 	public function setValue(mixed $value): void
 	{
 		$this->value = $value;
+		$this->hasValue = $value !== null;
 	}
 
 	public function getExternalValue(): ?string

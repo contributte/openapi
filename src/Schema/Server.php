@@ -28,7 +28,7 @@ class Server
 		$server->setDescription($data['description'] ?? null);
 
 		foreach ($data['variables'] ?? [] as $key => $variable) {
-			$server->addVariable($key, ServerVariable::fromArray($variable));
+			$server->addVariable((string) $key, ServerVariable::fromArray($variable));
 		}
 
 		$server->setVendorExtensions(VendorExtensions::fromArray($data));

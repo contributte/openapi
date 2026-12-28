@@ -105,9 +105,9 @@ class Operation
 
 		foreach ($data['callbacks'] ?? [] as $expression => $callback) {
 			if (isset($callback['$ref'])) {
-				$operation->addCallback($expression, Reference::fromArray($callback));
+				$operation->addCallback((string) $expression, Reference::fromArray($callback));
 			} else {
-				$operation->addCallback($expression, Callback::fromArray($callback));
+				$operation->addCallback((string) $expression, Callback::fromArray($callback));
 			}
 		}
 

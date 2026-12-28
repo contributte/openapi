@@ -23,6 +23,8 @@ class Header
 
 	private mixed $example = null;
 
+	private bool $hasExample = false;
+
 	/** @var mixed[] */
 	private array $examples = [];
 
@@ -54,6 +56,7 @@ class Header
 		}
 
 		$header->setExample($data['example'] ?? null);
+		$header->hasExample = array_key_exists('example', $data);
 		$header->setExamples($data['examples'] ?? []);
 
 		if (isset($data['content'])) {
@@ -61,7 +64,7 @@ class Header
 		}
 
 		foreach ($data['content'] ?? [] as $key => $contentData) {
-			$header->setContent($key, MediaType::fromArray($contentData));
+			$header->setContent((string) $key, MediaType::fromArray($contentData));
 		}
 
 		$header->setVendorExtensions(VendorExtensions::fromArray($data));
@@ -108,7 +111,7 @@ class Header
 			$data['schema'] = $this->schema->toArray();
 		}
 
-		if ($this->example !== null) {
+		if ($this->hasExample) {
 			$data['example'] = $this->example;
 		}
 
@@ -170,6 +173,7 @@ class Header
 	public function setExample(mixed $example): void
 	{
 		$this->example = $example;
+		$this->hasExample = $example !== null;
 	}
 
 	/**
