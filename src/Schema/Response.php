@@ -32,9 +32,9 @@ class Response
 
 		foreach ($data['headers'] ?? [] as $key => $headerData) {
 			if (isset($headerData['$ref'])) {
-				$response->setHeader($key, Reference::fromArray($headerData));
+				$response->setHeader((string) $key, Reference::fromArray($headerData));
 			} else {
-				$response->setHeader($key, Header::fromArray($headerData));
+				$response->setHeader((string) $key, Header::fromArray($headerData));
 			}
 		}
 
@@ -43,14 +43,14 @@ class Response
 		}
 
 		foreach ($data['content'] ?? [] as $key => $contentData) {
-			$response->setContent($key, MediaType::fromArray($contentData));
+			$response->setContent((string) $key, MediaType::fromArray($contentData));
 		}
 
 		foreach ($data['links'] ?? [] as $key => $linkData) {
 			if (isset($linkData['$ref'])) {
-				$response->setLink($key, Reference::fromArray($linkData));
+				$response->setLink((string) $key, Reference::fromArray($linkData));
 			} else {
-				$response->setLink($key, Link::fromArray($linkData));
+				$response->setLink((string) $key, Link::fromArray($linkData));
 			}
 		}
 

@@ -29,9 +29,9 @@ class Encoding
 
 		foreach ($data['headers'] ?? [] as $name => $header) {
 			if (isset($header['$ref'])) {
-				$encoding->addHeader($name, Reference::fromArray($header));
+				$encoding->addHeader((string) $name, Reference::fromArray($header));
 			} else {
-				$encoding->addHeader($name, Header::fromArray($header));
+				$encoding->addHeader((string) $name, Header::fromArray($header));
 			}
 		}
 

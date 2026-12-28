@@ -46,9 +46,9 @@ class Components
 
 		foreach ($data['schemas'] ?? [] as $schemaKey => $schemaData) {
 			if (isset($schemaData['$ref'])) {
-				$components->setSchema($schemaKey, Reference::fromArray($schemaData));
+				$components->setSchema((string) $schemaKey, Reference::fromArray($schemaData));
 			} else {
-				$components->setSchema($schemaKey, Schema::fromArray($schemaData));
+				$components->setSchema((string) $schemaKey, Schema::fromArray($schemaData));
 			}
 		}
 
@@ -62,65 +62,65 @@ class Components
 
 		foreach ($data['parameters'] ?? [] as $parameterKey => $parameterData) {
 			if (isset($parameterData['$ref'])) {
-				$components->setParameter($parameterKey, Reference::fromArray($parameterData));
+				$components->setParameter((string) $parameterKey, Reference::fromArray($parameterData));
 			} else {
-				$components->setParameter($parameterKey, Parameter::fromArray($parameterData));
+				$components->setParameter((string) $parameterKey, Parameter::fromArray($parameterData));
 			}
 		}
 
 		foreach ($data['examples'] ?? [] as $exampleKey => $exampleData) {
 			if (isset($exampleData['$ref'])) {
-				$components->setExample($exampleKey, Reference::fromArray($exampleData));
+				$components->setExample((string) $exampleKey, Reference::fromArray($exampleData));
 			} else {
-				$components->setExample($exampleKey, Example::fromArray($exampleData));
+				$components->setExample((string) $exampleKey, Example::fromArray($exampleData));
 			}
 		}
 
 		foreach ($data['requestBodies'] ?? [] as $requestBodyKey => $requestBodyData) {
 			if (isset($requestBodyData['$ref'])) {
-				$components->setRequestBody($requestBodyKey, Reference::fromArray($requestBodyData));
+				$components->setRequestBody((string) $requestBodyKey, Reference::fromArray($requestBodyData));
 			} else {
-				$components->setRequestBody($requestBodyKey, RequestBody::fromArray($requestBodyData));
+				$components->setRequestBody((string) $requestBodyKey, RequestBody::fromArray($requestBodyData));
 			}
 		}
 
 		foreach ($data['headers'] ?? [] as $headerKey => $headerData) {
 			if (isset($headerData['$ref'])) {
-				$components->setHeader($headerKey, Reference::fromArray($headerData));
+				$components->setHeader((string) $headerKey, Reference::fromArray($headerData));
 			} else {
-				$components->setHeader($headerKey, Header::fromArray($headerData));
+				$components->setHeader((string) $headerKey, Header::fromArray($headerData));
 			}
 		}
 
 		foreach ($data['securitySchemes'] ?? [] as $securitySchemeKey => $securitySchemeData) {
 			if (isset($securitySchemeData['$ref'])) {
-				$components->setSecurityScheme($securitySchemeKey, Reference::fromArray($securitySchemeData));
+				$components->setSecurityScheme((string) $securitySchemeKey, Reference::fromArray($securitySchemeData));
 			} else {
-				$components->setSecurityScheme($securitySchemeKey, SecurityScheme::fromArray($securitySchemeData));
+				$components->setSecurityScheme((string) $securitySchemeKey, SecurityScheme::fromArray($securitySchemeData));
 			}
 		}
 
 		foreach ($data['callbacks'] ?? [] as $callbackKey => $callbackData) {
 			if (isset($callbackData['$ref'])) {
-				$components->setCallback($callbackKey, Reference::fromArray($callbackData));
+				$components->setCallback((string) $callbackKey, Reference::fromArray($callbackData));
 			} else {
-				$components->setCallback($callbackKey, Callback::fromArray($callbackData));
+				$components->setCallback((string) $callbackKey, Callback::fromArray($callbackData));
 			}
 		}
 
 		foreach ($data['links'] ?? [] as $linkKey => $linkData) {
 			if (isset($linkData['$ref'])) {
-				$components->setLink($linkKey, Reference::fromArray($linkData));
+				$components->setLink((string) $linkKey, Reference::fromArray($linkData));
 			} else {
-				$components->setLink($linkKey, Link::fromArray($linkData));
+				$components->setLink((string) $linkKey, Link::fromArray($linkData));
 			}
 		}
 
 		foreach ($data['pathItems'] ?? [] as $pathItemKey => $pathItemData) {
 			if (isset($pathItemData['$ref'])) {
-				$components->setPathItem($pathItemKey, Reference::fromArray($pathItemData));
+				$components->setPathItem((string) $pathItemKey, Reference::fromArray($pathItemData));
 			} else {
-				$components->setPathItem($pathItemKey, PathItem::fromArray($pathItemData));
+				$components->setPathItem((string) $pathItemKey, PathItem::fromArray($pathItemData));
 			}
 		}
 

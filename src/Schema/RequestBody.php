@@ -24,7 +24,7 @@ class RequestBody
 		$requestBody->setDescription($data['description'] ?? null);
 
 		foreach ($data['content'] ?? [] as $key => $mediaType) {
-			$requestBody->addMediaType($key, MediaType::fromArray($mediaType));
+			$requestBody->addMediaType((string) $key, MediaType::fromArray($mediaType));
 		}
 
 		$requestBody->setVendorExtensions(VendorExtensions::fromArray($data));

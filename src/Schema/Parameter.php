@@ -92,7 +92,7 @@ class Parameter
 		}
 
 		foreach ($data['content'] ?? [] as $key => $contentData) {
-			$parameter->setContent($key, MediaType::fromArray($contentData));
+			$parameter->setContent((string) $key, MediaType::fromArray($contentData));
 		}
 
 		$parameter->setExample($data['example'] ?? null);

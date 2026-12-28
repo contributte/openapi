@@ -37,18 +37,18 @@ class MediaType
 		if (isset($data['examples'])) {
 			foreach ($data['examples'] as $name => $example) {
 				if (isset($example['$ref'])) {
-					$mediaType->addExample($name, Reference::fromArray($example));
+					$mediaType->addExample((string) $name, Reference::fromArray($example));
 				} else {
-					$mediaType->addExample($name, Example::fromArray($example));
+					$mediaType->addExample((string) $name, Example::fromArray($example));
 				}
 			}
 		}
 
 		foreach ($data['encoding'] ?? [] as $name => $encoding) {
 			if (isset($encoding['$ref'])) {
-				$mediaType->addEncoding($name, Reference::fromArray($encoding));
+				$mediaType->addEncoding((string) $name, Reference::fromArray($encoding));
 			} else {
-				$mediaType->addEncoding($name, Encoding::fromArray($encoding));
+				$mediaType->addEncoding((string) $name, Encoding::fromArray($encoding));
 			}
 		}
 

@@ -61,7 +61,7 @@ class Header
 		}
 
 		foreach ($data['content'] ?? [] as $key => $contentData) {
-			$header->setContent($key, MediaType::fromArray($contentData));
+			$header->setContent((string) $key, MediaType::fromArray($contentData));
 		}
 
 		$header->setVendorExtensions(VendorExtensions::fromArray($data));
