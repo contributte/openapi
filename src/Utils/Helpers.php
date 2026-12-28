@@ -11,9 +11,14 @@ class Helpers
 			reset($left);
 			$firstKey = key($left);
 
+			$original = $right;
+
 			foreach ($left as $key => $val) {
 				if ($firstKey === 0 && is_int($key)) {
-					$right[] = $val;
+					// Do not duplicate values contained in both lists (e.g. enum or tags)
+					if (!in_array($val, $original, true)) {
+						$right[] = $val;
+					}
 				} else {
 					if (isset($right[$key])) {
 						$val = static::merge($val, $right[$key]);
