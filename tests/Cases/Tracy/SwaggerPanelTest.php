@@ -65,6 +65,15 @@ class SwaggerPanelTest extends TestCase
 		Assert::contains('"\\u003C!-- \\u003Cscript\\u003E \\u0026 \\u0027\\u2028"', $html);
 	}
 
+	public function testTitleWithInvalidUtf8(): void
+	{
+		$panel = new SwaggerPanel();
+		$panel->setUrl('/openapi.json');
+		$panel->setSpec(['info' => ['title' => "Caf\xE9 'API'"]]);
+
+		Assert::contains("<h1>Caf\u{FFFD} &#039;API&#039;</h1>", $panel->getPanel());
+	}
+
 }
 
 (new SwaggerPanelTest())->run();
