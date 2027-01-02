@@ -26,8 +26,11 @@
     "contributte/qa": "^0.4",
     "contributte/tester": "^0.4",
     "contributte/phpstan": "^0.2",
-    "tracy/tracy": "^2.11.0",
+    "tracy/tracy": "^2.13.0",
     "symfony/yaml": "^6.4.0 || ^7.0.0 || ^8.0.0"
+  },
+  "conflict": {
+    "tracy/tracy": "<2.13.0"
   },
   "autoload": {
     "psr-4": {
